@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rain Next</title>
+<meta name="description" content="Rain for the next 12 hours from several weather models, separately or combined.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com">
+<meta name="theme-color" content="#1550b8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c2f70" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rain Next">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <button id="place" type="button" aria-haspopup="dialog">London</button>
+      <button id="refresh" type="button" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg></button>
+    </div>
+    <div id="views" role="group" aria-label="Weather model"></div>
+    <p id="window">Next 12 hours</p>
+    <div id="answer">
+      <h1 id="title" aria-live="polite">Loading forecast</h1>
+      <p id="note"></p>
+    </div>
+    <div id="readout"></div>
+    <svg id="chart" tabindex="0" role="img" aria-label="Rain chart"></svg>
+    <p id="key"><i class="k1"></i>Average <i class="k2"></i>Wettest model</p>
+    <div id="ranges" role="group" aria-label="How far ahead"></div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="compare" hidden>
+    <h2>Model by model</h2>
+    <div id="axis"></div>
+    <div id="grid"></div>
+    <p class="scale" aria-label="Colour scale in millimetres per hour"><i class="s0"></i>Dry <i class="s1"></i>0.1 <i class="s2"></i>0.5 <i class="s3"></i>1 <i class="s4"></i>2 <i class="s5"></i>4+ mm an hour</p>
+    <p id="partial" class="small">* This model’s forecast ends before the period does.</p>
+  </section>
+  <section id="hourly" hidden>
+    <h2 id="step">Hour by hour</h2>
+    <table>
+      <thead><tr><th scope="col">Time</th><th scope="col">Rain mm</th><th scope="col">Models wet</th><th scope="col">Temp °C</th><th scope="col">Wind mph (gust)</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Combined forecast</h2>
+    <p>An equal-weight average of the models you tick.</p>
+    <div id="blend"></div>
+  </section>
+  <footer>
+    <p id="updated"></p>
+    <p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), from the national weather services named above. Values are averaged and grouped by this app. Not for safety-critical decisions.</p>
+  </footer>
+</main>
+<dialog id="places" aria-label="Choose a place">
+  <form id="find">
+    <input id="query" type="search" placeholder="Town or city" aria-label="Town or city" autocomplete="off" enterkeyhint="search">
+    <button id="close" type="button">Close</button>
+  </form>
+  <button id="locate" type="button">Use my location</button>
+  <p id="status" role="status"></p>
+  <div id="found"></div>
+</dialog>
+<noscript>This app needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
